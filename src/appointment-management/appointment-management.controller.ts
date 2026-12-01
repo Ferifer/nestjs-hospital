@@ -66,7 +66,7 @@ export class AppointmentManagementController {
     description: 'The appointment details have been successfully updated.',
   })
   update(
-    @Param('id') id: number,
+    @Param('id') id: string,
     @Body() updateAppointmentManagementDto: UpdateAppointmentManagementDto,
   ): Promise<void> {
     return this.appointmentManagementService.update(

@@ -1,20 +1,31 @@
 import { PatientManagement } from 'src/patient-management/entities/patient-management.entity';
 import { StaffManagement } from 'src/staff-management/entities/staff-management.entity';
-import { BaseEntity, Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  BaseEntity,
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity('appointment_management')
 export class AppointmentManagement extends BaseEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  //   @ManyToOne(() => PatientManagement)
-  //   @JoinColumn({ name: 'patientId' })
   @Column({ type: 'uuid' })
-  patientID: PatientManagement;
+  patientId: string;
 
-  //   @ManyToOne(() => StaffManagement)
-  //   @JoinColumn({ name: 'staffId' })
+  @ManyToOne(() => PatientManagement, { nullable: false })
+  @JoinColumn({ name: 'patientId' })
+  patient: PatientManagement;
+
   @Column({ type: 'uuid' })
+  staffId: string;
+
+  @ManyToOne(() => StaffManagement, { nullable: false })
+  @JoinColumn({ name: 'staffId' })
   staff: StaffManagement;
 
   @Column()

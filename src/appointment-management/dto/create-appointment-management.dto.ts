@@ -1,14 +1,16 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsDate, IsNotEmpty, IsString } from 'class-validator';
+import { IsDate, IsNotEmpty, IsString, IsUUID } from 'class-validator';
 
 export class CreateAppointmentManagementDto {
-  @ApiProperty({ description: 'ID of the patient' })
+  @ApiProperty({ description: 'ID of the patient', format: 'uuid' })
+  @IsUUID()
   @IsNotEmpty()
-  patientId: number;
+  patientId: string;
 
-  @ApiProperty({ description: 'ID of the staff member' })
+  @ApiProperty({ description: 'ID of the staff member', format: 'uuid' })
+  @IsUUID()
   @IsNotEmpty()
-  staffId: number;
+  staffId: string;
 
   @ApiProperty({
     description: 'Date and time of the appointment',

@@ -29,7 +29,7 @@ export class AppointmentManagementService {
 
     if (keyword) {
       query.where(
-        'patient.fullName LIKE :keyword OR staff.fullName LIKE :keyword',
+        'patient.fullName ILIKE :keyword OR staff.fullName ILIKE :keyword',
         { keyword: `%${keyword}%` },
       );
     }
@@ -37,10 +37,13 @@ export class AppointmentManagementService {
     return query
       .select([
         'appointment.id',
-        'patient.fullName',
-        'staff.fullName',
         'appointment.appointmentDate',
+        'appointment.purpose',
         'appointment.status',
+        'patient.id',
+        'patient.fullName',
+        'staff.id',
+        'staff.fullName',
       ])
       .getMany();
   }
@@ -53,7 +56,7 @@ export class AppointmentManagementService {
   }
 
   update(
-    id: number,
+    id: string,
     updateAppointmentDto: UpdateAppointmentManagementDto,
   ): Promise<void> {
     return this.appointmentRepository
